@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apollo Technologies US - AI Solutions for Business</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1e40af;
+            --secondary: #1e293b;
+            --accent: #f59e0b;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+        }
+        
+        .section-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent 0%, rgba(245, 158, 11, 0.3) 50%, transparent 100%);
+            margin: 4rem 0;
+        }
+        
+        .hero-bg {
+            background: linear-gradient(rgba(30, 64, 175, 0.8), rgba(30, 41, 59, 0.9)), 
+                        url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%231e293b"/><path d="M0 50 Q 25 30, 50 50 T 100 50" stroke="%231e40af" stroke-width="2" fill="none"/><path d="M0 30 Q 25 10, 50 30 T 100 30" stroke="%231e40af" stroke-width="1" fill="none"/><path d="M0 70 Q 25 50, 50 70 T 100 70" stroke="%231e40af" stroke-width="1" fill="none"/><circle cx="20" cy="20" r="2" fill="%23f59e0b"/><circle cx="80" cy="80" r="2" fill="%23f59e0b"/><circle cx="60" cy="40" r="1.5" fill="%23f59e0b"/><circle cx="40" cy="60" r="1.5" fill="%23f59e0b"/></svg>');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        
+        .process-step {
+            position: relative;
+        }
+        
+        .process-step:not(:last-child):after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            right: -20px;
+            width: 40px;
+            height: 2px;
+            background: var(--accent);
+        }
+        
+        @media (max-width: 768px) {
+            .process-step:not(:last-child):after {
+                display: none;
+            }
+        }
+        
+        .sticky-nav {
+            transition: all 0.3s ease;
+        }
+        
+        .sticky-nav.scrolled {
+            background: rgba(30, 41, 59, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+    </style>
+</head>
+<body class="bg-white text-gray-800">
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 sticky-nav" id="navbar">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-2">
+                    <!-- Logo placeholder -->
+                    <div class="w-10 h-10 rounded-full bg-blue-600 flex items-center justify-center text-white font-bold">A</div>
+                    <span class="text-xl font-bold text-white">Apollo Technologies US</span>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="text-white hover:text-amber-300 transition">Home</a>
+                    <a href="#solutions" class="text-white hover:text-amber-300 transition">Solutions</a>
+                    <a href="#services" class="text-white hover:text-amber-300 transition">Services</a>
+                    <a href="#about" class="text-white hover:text-amber-300 transition">About Us</a>
+                    <a href="#contact" class="text-white hover:text-amber-300 transition">Contact</a>
+                    <a href="https://calendly.com/revanaglobal/30min" target="_blank" class="bg-amber-500 hover:bg-amber-600 text-white px-4 py-2 rounded-lg transition">Book a Call</a>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-button" class="text-white focus:outline-none">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="hidden md:hidden mt-4 pb-4">
+                <a href="#home" class="block py-2 text-white hover:text-amber-300 transition">Home</a>
+                <a href="#solutions" class="block py-2 text-white hover:text-amber-300 transition">Solutions</a>
+                <a href="#services" class="block py-2 text-white hover:text-amber-300 transition">Services</a>
+                <a href="#about" class="block py-2 text-white hover:text-amber-300 transition">About Us</a>
+                <a href="#contact" class="block py-2 text-white hover:text-amber-300 transition">Contact</a>
+                <a href="https://calendly.com/revanaglobal/30min" target="_blank" class="block mt-2 bg-amber-500 hover:bg-amber-600 text-white px-4 py-2 rounded-lg text-center transition">Book a Call</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-bg min-h-screen flex items-center pt-20">
+        <div class="container mx-auto px-6 py-20">
+            <div class="max-w-3xl mx-auto text-center text-white" data-aos="fade-up">
+                <h1 class="text-4xl md:text-6xl font-bold mb-6">AI That Works for Your Business, Not Just Your Chat Window</h1>
+                <p class="text-xl mb-10 text-blue-100">We help B2B SaaS companies and professional service firms embed intelligent AI agents that drive user success, reduce admin work, and accelerate growth. Delivered in 4 to 6 weeks.</p>
+                <div class="flex flex-col sm:flex-row justify-center gap-4">
+                    <a href="#solutions" class="bg-amber-500 hover:bg-amber-600 text-white px-6 py-3 rounded-lg font-medium transition">For SaaS Companies</a>
+                    <a href="#solutions" class="bg-transparent border-2 border-white hover:bg-white hover:text-blue-900 text-white px-6 py-3 rounded-lg font-medium transition">For Service Firms</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-16 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl font-bold text-center mb-12" data-aos="fade-up">Why Apollo AI Stands Out</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="bg-white p-6 rounded-xl shadow-md text-center card-hover" data-aos="fade-up" data-aos-delay="100">
+                    <div class="text-3xl mb-4">🛡️</div>
+                    <h3 class="text-xl font-semibold mb-2">GDPR-Ready Data Handling</h3>
+                    <p class="text-gray-600">Built with privacy and compliance at the core</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-md text-center card-hover" data-aos="fade-up" data-aos-delay="200">
+                    <div class="text-3xl mb-4">⚡</div>
+                    <h3 class="text-xl font-semibold mb-2">7–10 Day Deployment</h3>
+                    <p class="text-gray-600">Rapid implementation without cutting corners</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-md text-center card-hover" data-aos="fade-up" data-aos-delay="300">
+                    <div class="text-3xl mb-4">👥</div>
+                    <h3 class="text-xl font-semibold mb-2">Human-in-the-Loop by Default</h3>
+                    <p class="text-gray-600">AI enhances human work, doesn't replace it</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-md text-center card-hover" data-aos="fade-up" data-aos-delay="400">
+                    <div class="text-3xl mb-4">🧩</div>
+                    <h3 class="text-xl font-semibold mb-2">No-Code, No-Nonsense AI</h3>
+                    <p class="text-gray-600">Powerful solutions without technical complexity</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- Solutions Section -->
+    <section id="solutions" class="py-16">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl font-bold text-center mb-12" data-aos="fade-up">Tailored Solutions</h2>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+                <div class="bg-gradient-to-br from-blue-50 to-indigo-50 p-8 rounded-2xl card-hover" data-aos="fade-right">
+                    <h3 class="text-2xl font-bold mb-4">SaaS Companies</h3>
+                    <p class="text-gray-700 mb-6">Embed in-app copilots that boost retention and guide users to success</p>
+                    <a href="#services" class="inline-flex items-center text-blue-600 font-medium hover:text-blue-800 transition">
+                        Learn More
+                        <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                        </svg>
+                    </a>
+                </div>
+                <div class="bg-gradient-to-br from-amber-50 to-orange-50 p-8 rounded-2xl card-hover" data-aos="fade-left">
+                    <h3 class="text-2xl font-bold mb-4">Service Firms</h3>
+                    <p class="text-gray-700 mb-6">Automate proposals, reporting and admin work to recover 10+ hours per week</p>
+                    <a href="#services" class="inline-flex items-center text-blue-600 font-medium hover:text-blue-800 transition">
+                        Learn More
+                        <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- Services Section -->
+    <section id="services" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center max-w-3xl mx-auto mb-12" data-aos="fade-up">
+                <h2 class="text-3xl font-bold mb-4">Our AI Services</h2>
+                <p class="text-xl text-gray-600">We build vertical-specific AI agents that solve real business problems, fast.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white p-8 rounded-2xl shadow-lg card-hover" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-14 h-14 bg-blue-100 rounded-lg flex items-center justify-center text-blue-600 mb-6">
+                        <i class="fas fa-robot text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">AI Agents and Copilots</h3>
+                    <p class="text-gray-600 mb-6">Intelligent assistants that guide users, answer questions, and drive adoption within your applications.</p>
+                    <ul class="space-y-2 mb-6">
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-green-500 mt-1 mr-2"></i>
+                            <span>In-app guidance and support</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-green-500 mt-1 mr-2"></i>
+                            <span>Contextual user assistance</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-green-500 mt-1 mr-2"></i>
+                            <span>Product adoption acceleration</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="bg-white p-8 rounded-2xl shadow-lg card-hover" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-14 h-14 bg-amber-100 rounded-lg flex items-center justify-center text-amber-600 mb-6">
+                        <i class="fas fa-cogs text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Workflow Automation</h3>
+                    <p class="text-gray-600 mb-6">AI-powered automation for proposals, reporting, and administrative tasks that save your team hours.</p>
+                    <ul class="space-y-2 mb-6">
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-green-500 mt-1 mr-2"></i>
+                            <span>Automated proposal generation</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-green-500 mt-1 mr-2"></i>
+                            <span>Streamlined reporting processes</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-green-500 mt-1 mr-2"></i>
+                            <span>Administrative task automation</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="bg-white p-8 rounded-2xl shadow-lg card-hover" data-aos="fade-up" data-aos-delay="300">
+                    <div class="w-14 h-14 bg-green-100 rounded-lg flex items-center justify-center text-green-600 mb-6">
+                        <i class="fas fa-plug text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Integration and Deployment</h3>
+                    <p class="text-gray-600 mb-6">Seamless integration with your existing tools and platforms, delivered in 4 to 6 weeks.</p>
+                    <ul class="space-y-2 mb-6">
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-green-500 mt-1 mr-2"></i>
+                            <span>CRM and tool integration</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-green-500 mt-1 mr-2"></i>
+                            <span>Rapid deployment timeline</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-green-500 mt-1 mr-2"></i>
+                            <span>Ongoing support and optimization</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- Process Section -->
+    <section class="py-16">
+        <div class="container mx-auto px-6">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="text-3xl font-bold text-center mb-4" data-aos="fade-up">How Our AI Agent Automates Proposals</h2>
+                <p class="text-xl text-center text-gray-600 mb-12" data-aos="fade-up" data-aos-delay="100">Secure, fast, and built around your business rules — with guardrails from day one.</p>
+                
+                <div class="bg-blue-50 p-8 rounded-2xl mb-8" data-aos="fade-up">
+                    <div class="flex flex-wrap justify-between items-center mb-6">
+                        <div class="process-step text-center px-4 py-2">
+                            <div class="w-12 h-12 bg-blue-600 text-white rounded-full flex items-center justify-center mx-auto mb-2">1</div>
+                            <p class="font-medium">Client inquiry</p>
+                        </div>
+                        <div class="process-step text-center px-4 py-2">
+                            <div class="w-12 h-12 bg-blue-600 text-white rounded-full flex items-center justify-center mx-auto mb-2">2</div>
+                            <p class="font-medium">AI agent activates</p>
+                        </div>
+                        <div class="process-step text-center px-4 py-2">
+                            <div class="w-12 h-12 bg-blue-600 text-white rounded-full flex items-center justify-center mx-auto mb-2">3</div>
+                            <p class="font-medium">Pulls secure CRM data</p>
+                        </div>
+                        <div class="process-step text-center px-4 py-2">
+                            <div class="w-12 h-12 bg-blue-600 text-white rounded-full flex items-center justify-center mx-auto mb-2">4</div>
+                            <p class="font-medium">Generates branded proposal</p>
+                        </div>
+                        <div class="process-step text-center px-4 py-2">
+                            <div class="w-12 h-12 bg-blue-600 text-white rounded-full flex items-center justify-center mx-auto mb-2">5</div>
+                            <p class="font-medium">Human reviews and sends</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-amber-50 p-6 rounded-xl border-l-4 border-amber-500" data-aos="fade-up" data-aos-delay="200">
+                    <div class="flex items-start">
+                        <div class="text-amber-600 mr-4 text-xl">🔒</div>
+                        <div>
+                            <p class="font-medium">Every step follows the principle: "Automation without security is risk."</p>
+                            <a href="#" class="text-blue-600 hover:text-blue-800 font-medium mt-2 inline-block">Read our latest insights on AI agents →</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- About Section -->
+    <section id="about" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div data-aos="fade-right">
+                    <h2 class="text-3xl font-bold mb-6">About Apollo AI Agency</h2>
+                    <p class="text-gray-700 mb-6">We specialize in crafting intelligent AI agents and copilots that revolutionize how B2B SaaS companies and professional service firms operate.</p>
+                    <p class="text-gray-700 mb-6">Our AI solutions are designed to automate and optimize your business processes, from customer engagement to internal operations, delivering measurable results in weeks, not months.</p>
+                    <p class="text-gray-700 mb-8">Let us help you harness the power of AI to transform your business, smarter, faster, and future-ready. Innovate with Apollo AI Agency, where intelligence meets execution.</p>
+                    <a href="#contact" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg font-medium transition inline-flex items-center">
+                        Get in Touch
+                        <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                        </svg>
+                    </a>
+                </div>
+                <div class="bg-gradient-to-br from-blue-500 to-indigo-700 h-80 rounded-2xl flex items-center justify-center text-white" data-aos="fade-left">
+                    <div class="text-center p-6">
+                        <i class="fas fa-brain text-6xl mb-4 opacity-80"></i>
+                        <p class="text-xl font-semibold">Intelligent AI Solutions</p>
+                        <p class="mt-2 opacity-90">Transforming Business Operations</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- CTA Section -->
+    <section class="py-16 gradient-bg text-white">
+        <div class="container mx-auto px-6">
+            <div class="max-w-3xl mx-auto text-center mb-12" data-aos="fade-up">
+                <h2 class="text-3xl font-bold mb-4">Let's Converse</h2>
+                <p class="text-xl text-blue-100">Ready to transform your business with AI? Get in touch with our team today.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                <div class="bg-white bg-opacity-10 backdrop-blur-sm p-8 rounded-2xl border border-white border-opacity-20 card-hover" data-aos="fade-right">
+                    <div class="text-3xl mb-4">🤖</div>
+                    <h3 class="text-xl font-bold mb-4">Live Apollo Copilot</h3>
+                    <p class="text-blue-100 mb-6">Chat with our AI Copilot for instant answers to your questions</p>
+                    <a href="https://app.vectorshift.ai/chatbots/deployed/67dcdcc59e912624fc8f0430" target="_blank" class="bg-amber-500 hover:bg-amber-600 text-white px-6 py-3 rounded-lg font-medium transition inline-flex items-center">
+                        Explore with Copilot
+                        <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                        </svg>
+                    </a>
+                </div>
+                
+                <div class="bg-white bg-opacity-10 backdrop-blur-sm p-8 rounded-2xl border border-white border-opacity-20 card-hover" data-aos="fade-left">
+                    <div class="text-3xl mb-4">📅</div>
+                    <h3 class="text-xl font-bold mb-4">Book a Call</h3>
+                    <p class="text-blue-100 mb-6">Schedule a 30-minute consultation with our AI experts</p>
+                    <a href="https://calendly.com/revanaglobal/30min" target="_blank" class="bg-white hover:bg-gray-100 text-blue-900 px-6 py-3 rounded-lg font-medium transition inline-flex items-center">
+                        Schedule Now
+                        <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 bg-gray-900 text-white">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
+                <div>
+                    <h3 class="text-2xl font-bold mb-6">Apollo Technologies US</h3>
+                    <p class="text-gray-300 mb-6">Your partner for AI-driven transformation. We help B2B SaaS companies and professional service firms embed intelligent AI agents.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-amber-400 transition">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-amber-400 transition">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-amber-400 transition">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-amber-400 transition">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-xl font-semibold mb-6">Quick Links</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#home" class="text-gray-300 hover:text-amber-400 transition">Home</a></li>
+                        <li><a href="#solutions" class="text-gray-300 hover:text-amber-400 transition">Solutions</a></li>
+                        <li><a href="#services" class="text-gray-300 hover:text-amber-400 transition">Services</a></li>
+                        <li><a href="#about" class="text-gray-300 hover:text-amber-400 transition">About Us</a></li>
+                        <li><a href="#contact" class="text-gray-300 hover:text-amber-400 transition">Contact</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-amber-400 transition">Blog</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-xl font-semibold mb-6">Contact Info</h4>
+                    <ul class="space-y-4">
+                        <li class="flex items-start">
+                            <i class="fas fa-envelope text-amber-400 mt-1 mr-3"></i>
+                            <span>Robinpandey@apollotechnologiesus.com</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-phone text-amber-400 mt-1 mr-3"></i>
+                            <span>469 554 9909</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt text-amber-400 mt-1 mr-3"></i>
+                            <span>7511 Main Street, Suite 200<br>Frisco, TX 75034</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-12 pt-8 text-center text-gray-400">
+                <p>© 2025 Apollo Technologies US. All rights reserved.</p>
+            </div>
+        </div>
+    </section>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 800,
+            once: true,
+            offset: 100
+        });
+        
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        });
+        
+        // Sticky navbar on scroll
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    const mobileMenu = document.getElementById('mobile-menu');
+                    mobileMenu.classList.add('hidden');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
